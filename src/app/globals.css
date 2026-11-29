@@ -143,43 +143,146 @@ body {
 
 /* React Bits style ShinyText para badges editoriales */
 @keyframes shinyTextSweep {
-  0% { background-position: 140% 0; }
-  100% { background-position: -140% 0; }
+  0% { background-position: 160% 0; }
+  100% { background-position: -160% 0; }
+}
+
+@keyframes cardLightSheen {
+  0%, 55% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  65% { opacity: 0.55; }
+  92% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
+  100% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
 }
 
 .shiny-text-bits {
   display: inline-block;
-  background-size: 220% 100%;
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shinyTextSweep 4.8s linear infinite;
+  animation: shinyTextSweep 3.2s ease-in-out infinite;
 }
 
 .shiny-text-bits-bordo {
   background-image: linear-gradient(
-    115deg,
-    #6B1E30 35%,
-    #C89B54 50%,
-    #6B1E30 65%
+    112deg,
+    #6B1E30 28%,
+    #C89B54 44%,
+    #FFF3D6 50%,
+    #C89B54 56%,
+    #6B1E30 72%
   );
 }
 
 .shiny-text-bits-dark {
   background-image: linear-gradient(
-    115deg,
-    #2A121B 35%,
-    #8A5A1A 50%,
-    #2A121B 65%
+    112deg,
+    #2A121B 28%,
+    #B78A4E 46%,
+    #FFFDF9 50%,
+    #B78A4E 54%,
+    #2A121B 72%
   );
+}
+
+.hero-title-shine {
+  display: inline-block;
+  background-size: 250% 100%;
+  background-image: linear-gradient(
+    110deg,
+    #6B1E30 30%,
+    #C89B54 46%,
+    #F3D59B 50%,
+    #C89B54 54%,
+    #6B1E30 70%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinyTextSweep 4.4s ease-in-out infinite;
+}
+
+.brand-shine-ink {
+  background-size: 260% 100%;
+  background-image: linear-gradient(
+    110deg,
+    #2A121B 34%,
+    #C89B54 48%,
+    #F7E3B5 50%,
+    #C89B54 52%,
+    #2A121B 66%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinyTextSweep 5.5s ease-in-out infinite;
+}
+
+.brand-shine-gold {
+  background-size: 260% 100%;
+  background-image: linear-gradient(
+    110deg,
+    #B3833A 34%,
+    #E6C37A 47%,
+    #FFFDF8 50%,
+    #E6C37A 53%,
+    #B3833A 66%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinyTextSweep 5.5s ease-in-out infinite 0.15s;
+}
+
+.brand-shine-bordo {
+  background-size: 260% 100%;
+  background-image: linear-gradient(
+    110deg,
+    #6B1E30 34%,
+    #C89B54 47%,
+    #FFF3D6 50%,
+    #C89B54 53%,
+    #6B1E30 66%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinyTextSweep 5.5s ease-in-out infinite 0.25s;
+}
+
+.pro-card-sheen::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: -35%;
+  width: 36%;
+  height: 130%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(232, 206, 154, 0.18) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: cardLightSheen 5.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .shiny-text-bits,
+  .hero-title-shine,
+  .brand-shine-ink,
+  .brand-shine-gold,
+  .brand-shine-bordo,
+  .pro-card-sheen::before,
   .btn-gold-shimmer {
     animation: none !important;
   }
-  .shiny-text-bits {
+  .shiny-text-bits,
+  .hero-title-shine,
+  .brand-shine-ink,
+  .brand-shine-gold,
+  .brand-shine-bordo {
     -webkit-text-fill-color: currentColor;
     background: none;
   }

@@ -19,13 +19,13 @@ export interface BlurSegment {
 }
 
 /**
- * Pieza 1 (React Bits style): BlurText palabra por palabra con stagger editorial.
- * Respeta prefers-reduced-motion y conserva spans con subrayado o cursiva.
+ * Pieza 1 (React Bits style): BlurText palabra por palabra con enfoque editorial bien perceptible.
+ * Respeta prefers-reduced-motion y conserva spans con subrayado o luz.
  */
 export function BlurText({
   segments,
-  delay = 0,
-  step = 0.055,
+  delay = 0.1,
+  step = 0.085,
   className = "",
 }: {
   segments: BlurSegment[];
@@ -64,10 +64,10 @@ export function BlurText({
                 <motion.span
                   key={tIdx}
                   className="inline-block will-change-transform"
-                  initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 20, filter: "blur(12px)", scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
                   transition={{
-                    duration: 0.62,
+                    duration: 0.82,
                     delay: delay + currentIdx * step,
                     ease: EDITORIAL_EASE,
                   }}
@@ -84,8 +84,7 @@ export function BlurText({
 }
 
 /**
- * Pieza 2 (React Bits style): ShinyText para badges editoriales.
- * Destello champagne/bordó sutil compatible con fondo claro u oscuro.
+ * Pieza 2 (React Bits style): ShinyText visible para badges editoriales.
  */
 export function ShinyText({
   children,
@@ -116,14 +115,15 @@ export function ShinyText({
 }
 
 /**
- * Pieza 3 (React Bits style): CountUp suave al entrar en pantalla.
+ * Pieza 3 (React Bits style): CountUp con arranque perceptible tras el Hero.
  */
 export function CountUp({
   to,
   from = 0,
   prefix = "",
   suffix = "",
-  duration = 0.95,
+  duration = 1.4,
+  delay = 0.35,
   className = "",
 }: {
   to: number;
@@ -131,27 +131,33 @@ export function CountUp({
   prefix?: string;
   suffix?: string;
   duration?: number;
+  delay?: number;
   className?: string;
 }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const [value, setValue] = useState<number>(to);
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const [value, setValue] = useState<number>(reduced ? to : from);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (reduced || !isInView || hasAnimated.current) return;
+    if (reduced) {
+      setValue(to);
+      return;
+    }
+    if (!isInView || hasAnimated.current) return;
     hasAnimated.current = true;
     setValue(from);
     const controls = animate(from, to, {
       duration,
+      delay,
       ease: EDITORIAL_EASE,
       onUpdate: (latest) => {
         setValue(Math.round(latest));
       },
     });
     return () => controls.stop();
-  }, [from, to, duration, isInView, reduced]);
+  }, [from, to, duration, delay, isInView, reduced]);
 
   return (
     <span ref={ref} className={className}>
@@ -163,12 +169,11 @@ export function CountUp({
 }
 
 /**
- * Pieza 4 (React Bits style): SpotlightCard para las tarjetas de planes.
- * Proyecta un halo dorado/champagne suave que sigue al puntero sin causar re-renders.
+ * Pieza 4 (React Bits style): SpotlightCard visible para PC (puntero) y móvil (toque/foco).
  */
 export function SpotlightCard({
   children,
-  spotlightColor = "rgba(200, 155, 84, 0.16)",
+  spotlightColor = "rgba(200, 155, 84, 0.28)",
   className = "",
 }: {
   children: React.ReactNode;
@@ -177,34 +182,35 @@ export function SpotlightCard({
 }) {
   const reduced = useReducedMotion();
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const mouseX = useMotionValue(-300);
-  const mouseY = useMotionValue(-300);
+  const mouseX = useMotionValue(180);
+  const mouseY = useMotionValue(120);
   const opacity = useMotionValue(0);
 
   const smoothX = useSpring(mouseX, { stiffness: 220, damping: 28 });
   const smoothY = useSpring(mouseY, { stiffness: 220, damping: 28 });
   const smoothOpacity = useSpring(opacity, { stiffness: 200, damping: 26 });
 
-  const background = useMotionTemplate`radial-gradient(380px circle at ${smoothX}px ${smoothY}px, ${spotlightColor}, transparent 72%)`;
+  const background = useMotionTemplate`radial-gradient(360px circle at ${smoothX}px ${smoothY}px, ${spotlightColor}, transparent 70%)`;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const updatePointer = (clientX: number, clientY: number) => {
     if (reduced) return;
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    mouseX.set(clientX - rect.left);
+    mouseY.set(clientY - rect.top);
     opacity.set(1);
-  };
-
-  const handleMouseLeave = () => {
-    opacity.set(0);
   };
 
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={(e) => updatePointer(e.clientX, e.clientY)}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        if (t) updatePointer(t.clientX, t.clientY);
+      }}
+      onMouseLeave={() => opacity.set(0)}
+      onTouchEnd={() => opacity.set(0)}
       className={`relative overflow-hidden ${className}`}
     >
       {!reduced && (

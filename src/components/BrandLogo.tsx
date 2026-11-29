@@ -110,16 +110,18 @@ export function BrandLogo({
         </svg>
       </span>
 
-      {/* Unified tight editorial wordmark */}
+      {/* Unified tight editorial wordmark con haz de luz dorado */}
       <span className="flex flex-col justify-center leading-none">
         <span
           className={`font-display-cormorant ${wordmarkSize} inline-flex items-baseline whitespace-nowrap font-semibold leading-none tracking-[-0.025em]`}
         >
-          <span className="text-[#2A121B]">Invita</span>
-          <span className="ml-[0.15em] font-medium italic text-[#B3833A]">
+          <span className="brand-shine-ink text-[#2A121B]">Invita</span>
+          <span className="brand-shine-gold ml-[0.15em] font-medium italic text-[#B3833A]">
             con el
           </span>
-          <span className="ml-[0.16em] italic text-[#6B1E30]">Alma</span>
+          <span className="brand-shine-bordo ml-[0.16em] italic text-[#6B1E30]">
+            Alma
+          </span>
         </span>
 
         {showTagline && (

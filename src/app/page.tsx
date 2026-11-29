@@ -293,12 +293,13 @@ export default function HomePage() {
 
             <h1 className="font-display-cormorant mt-5 text-[42px] font-semibold leading-[1.03] tracking-tight text-[#2A121B] sm:text-6xl lg:text-[66px]">
               <BlurText
-                delay={0.06}
+                delay={0.12}
+                step={0.085}
                 segments={[
                   { text: "Tu evento empieza desde el " },
                   {
                     text: "primer clic.",
-                    className: "gold-underline italic text-[#6B1E30]",
+                    className: "gold-underline hero-title-shine italic text-[#6B1E30]",
                   },
                 ]}
               />
@@ -343,7 +344,7 @@ export default function HomePage() {
               <div className="mt-8 grid grid-cols-3 divide-x divide-[#C89B54]/20 rounded-2xl border border-[#C89B54]/30 bg-[#FFFDF9]/85 px-1.5 py-4 shadow-sm backdrop-blur-sm sm:px-4">
                 <div className="px-2 sm:px-4">
                   <p className="font-display-cormorant whitespace-nowrap text-[21px] font-bold text-[#6B1E30] sm:text-3xl">
-                    <CountUp to={24} from={1} prefix="< " suffix=" hs" duration={0.85} />
+                    <CountUp to={24} from={1} prefix="< " suffix=" hs" duration={1.35} delay={0.35} />
                   </p>
                   <p className="font-ui-jost mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.08em] text-[#7A5A62] sm:text-[11px] sm:tracking-[0.1em]">
                     Hábiles (MP al instante)
@@ -357,7 +358,7 @@ export default function HomePage() {
                 </div>
                 <div className="px-2 sm:px-4">
                   <p className="font-display-cormorant whitespace-nowrap text-[21px] font-bold text-[#6B1E30] sm:text-3xl">
-                    <CountUp to={41} from={1} suffix=" Diseños" duration={1.0} />
+                    <CountUp to={41} from={1} suffix=" Diseños" duration={1.5} delay={0.45} />
                   </p>
                   <p className="font-ui-jost mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.08em] text-[#7A5A62] sm:text-[11px] sm:tracking-[0.1em]">
                     Sin apps
@@ -591,13 +592,13 @@ export default function HomePage() {
                 <SpotlightCard
                   spotlightColor={
                     plan.highlight
-                      ? "rgba(231, 175, 192, 0.22)"
-                      : "rgba(200, 155, 84, 0.16)"
+                      ? "rgba(231, 175, 192, 0.32)"
+                      : "rgba(200, 155, 84, 0.28)"
                   }
                   className={`flex w-full flex-col justify-between rounded-[24px] border p-7 transition-all duration-300 hover:-translate-y-1.5 ${
                     plan.highlight
-                      ? "shadow-bordo-lg border-[#B78A4E] bg-gradient-to-b from-[#551726] via-[#4A1420] to-[#390E18] text-white ring-2 ring-[#E7AFC0]/40 lg:scale-[1.03]"
-                      : "border-[#2A121B]/12 bg-[#FFFBFA] text-[#2A121B] shadow-sm hover:border-[#B78A4E]/50 hover:shadow-[0_20px_40px_-18px_rgba(107,30,48,0.28)]"
+                      ? "pro-card-sheen shadow-bordo-lg border-[#B78A4E] bg-gradient-to-b from-[#551726] via-[#4A1420] to-[#390E18] text-white ring-2 ring-[#E7AFC0]/40 lg:scale-[1.03]"
+                      : "border-[#2A121B]/12 bg-[#FFFBFA] text-[#2A121B] shadow-sm hover:border-[#B78A4E]/75 hover:shadow-[0_20px_40px_-18px_rgba(107,30,48,0.28)]"
                   }`}
                 >
                   <div>
