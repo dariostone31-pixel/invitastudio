@@ -141,6 +141,50 @@ body {
   100% { background-position: 200% 0; }
 }
 
+/* React Bits style ShinyText para badges editoriales */
+@keyframes shinyTextSweep {
+  0% { background-position: 140% 0; }
+  100% { background-position: -140% 0; }
+}
+
+.shiny-text-bits {
+  display: inline-block;
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinyTextSweep 4.8s linear infinite;
+}
+
+.shiny-text-bits-bordo {
+  background-image: linear-gradient(
+    115deg,
+    #6B1E30 35%,
+    #C89B54 50%,
+    #6B1E30 65%
+  );
+}
+
+.shiny-text-bits-dark {
+  background-image: linear-gradient(
+    115deg,
+    #2A121B 35%,
+    #8A5A1A 50%,
+    #2A121B 65%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text-bits,
+  .btn-gold-shimmer {
+    animation: none !important;
+  }
+  .shiny-text-bits {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}
+
 .btn-gold-shimmer {
   position: relative;
   overflow: hidden;
