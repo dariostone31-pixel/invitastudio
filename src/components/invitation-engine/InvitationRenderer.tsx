@@ -127,6 +127,35 @@ interface InvitationRendererProps {
   showPreviewChrome?: boolean;
 }
 
+function personalizeSampleText(
+  text: string,
+  customTitle?: string,
+  sampleTitle?: string
+): string {
+  const cleanCustom = (customTitle || "").trim();
+  if (!text || !cleanCustom) return text;
+  const cleanSample = (sampleTitle || "").trim();
+  if (cleanSample && cleanCustom.toLowerCase() === cleanSample.toLowerCase()) {
+    return text;
+  }
+  const sampleFirstWord = cleanSample.split(/\s+/)[0] || "";
+  const candidates = Array.from(
+    new Set(
+      [cleanSample, sampleFirstWord, "Mateo", "Bauti", "Bautista", "Julieta", "Emma"].filter(
+        (c) => c && c.length >= 3 && c.toLowerCase() !== cleanCustom.toLowerCase()
+      )
+    )
+  ).sort((a, b) => b.length - a.length);
+
+  let result = text;
+  for (const cand of candidates) {
+    const escaped = cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`\\b${escaped}\\b`, "gi");
+    result = result.replace(regex, cleanCustom);
+  }
+  return result;
+}
+
 const FONT_MAP: Record<InvitationSkin["fontDisplay"], string> = {
   cormorant: "font-display-cormorant",
   fraunces: "font-display-fraunces",
@@ -799,11 +828,12 @@ export function InvitationRenderer({
   const scheduleList =
     customSchedule && customSchedule.length > 0 ? customSchedule : sample.schedule;
   const dateISO = customDateISO || sample.dateISO;
-  const quoteText = customQuote || sample.quote;
+  const quoteText = customQuote || personalizeSampleText(sample.quote, customTitle, sample.title);
   const dressCodeLabel = customDressCode || sample.dressCode.label;
   const aliasText = customAlias || sample.gifts.alias;
   const giftBankText = customGiftBank?.trim() || sample.gifts.bank;
   const giftHolderText = customGiftHolder?.trim() || sample.gifts.holder;
+  const giftIntroText = personalizeSampleText(sample.gifts.intro, customTitle, sample.title);
 
   const dynamicMonogram = deriveInitialsMonogram(customTitle, sample.monogram);
   const resolvedSubtitle = resolveEventSubtitle({
@@ -4158,7 +4188,7 @@ export function InvitationRenderer({
               style={{ backgroundColor: palette.accent }}
             />
             <p className="mt-2.5 text-[15px] leading-[1.65]" style={{ color: palette.textMuted }}>
-              {sample.gifts.intro}
+              {giftIntroText}
             </p>
 
             <button

@@ -66,17 +66,17 @@ export function HeroMockup() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[380px] w-[380px] rounded-full border border-[#B78A4E]/25 sm:h-[420px] sm:w-[420px]"
+          className="animate-orbit-slow pointer-events-none absolute h-[380px] w-[380px] rounded-full border border-dashed border-[#B78A4E]/40 sm:h-[420px] sm:w-[420px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[330px] w-[330px] rounded-full border border-dashed border-[#6B1E30]/15 sm:h-[360px] sm:w-[360px]"
+          className="animate-orbit-reverse pointer-events-none absolute h-[330px] w-[330px] rounded-full border border-dashed border-[#6B1E30]/25 sm:h-[360px] sm:w-[360px]"
         />
 
         {/* Floating editorial micro-callout (top-left, desktop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-14 z-30 hidden items-center gap-2 rounded-2xl border border-[#B78A4E]/40 bg-[#FFFBFA]/95 px-3 py-2 text-[11px] font-semibold text-[#2A121B] shadow-[0_14px_30px_-12px_rgba(74,20,32,0.35)] backdrop-blur-md xl:flex"
+          className="animate-float-gentle pointer-events-none absolute -left-20 top-14 z-30 hidden items-center gap-2 rounded-2xl border border-[#B78A4E]/40 bg-[#FFFBFA]/95 px-3 py-2 text-[11px] font-semibold text-[#2A121B] shadow-[0_14px_30px_-12px_rgba(74,20,32,0.35)] backdrop-blur-md xl:flex"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FBF1EE] text-[#6B1E30]">
             <Music2 className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -92,7 +92,7 @@ export function HeroMockup() {
         {/* Floating editorial micro-callout (mid-right, clear of CTA button) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-48 z-30 hidden items-center gap-2 rounded-2xl border border-[#B78A4E]/40 bg-[#FFFBFA]/95 px-3 py-2 text-[11px] font-semibold text-[#2A121B] shadow-[0_14px_30px_-12px_rgba(74,20,32,0.35)] backdrop-blur-md xl:flex"
+          className="animate-float-gentle-delay pointer-events-none absolute -right-24 top-48 z-30 hidden items-center gap-2 rounded-2xl border border-[#B78A4E]/40 bg-[#FFFBFA]/95 px-3 py-2 text-[11px] font-semibold text-[#2A121B] shadow-[0_14px_30px_-12px_rgba(74,20,32,0.35)] backdrop-blur-md xl:flex"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6B1E30] text-white">
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.6} />

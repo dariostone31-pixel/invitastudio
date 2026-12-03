@@ -27,6 +27,8 @@ import { MotionHeroBlock, MotionSection } from "@/components/MotionReveal";
 import {
   BlurText,
   CountUp,
+  EditorialMarquee,
+  RotatingText,
   ShinyText,
   SpotlightCard,
 } from "@/components/motion/LandingBits";
@@ -293,17 +295,32 @@ export default function HomePage() {
 
             <h1 className="font-display-cormorant mt-5 text-[42px] font-semibold leading-[1.03] tracking-tight text-[#2A121B] sm:text-6xl lg:text-[66px]">
               <BlurText
-                delay={0.12}
-                step={0.085}
+                delay={0.08}
+                step={0.09}
                 segments={[
                   { text: "Tu evento empieza desde el " },
                   {
                     text: "primer clic.",
-                    className: "gold-underline hero-title-shine italic text-[#6B1E30]",
+                    className: "gold-underline italic",
+                    wordClassName: "hero-title-shine",
                   },
                 ]}
               />
             </h1>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold text-[#6B1E30] sm:text-base">
+              <span className="text-[#7A5A62] font-medium">Diseñado para:</span>
+              <span className="inline-flex items-center rounded-full border border-[#C89B54]/45 bg-[#FFFDF9] px-3.5 py-1 shadow-sm">
+                <RotatingText
+                  words={[
+                    "Bodas de ensueño",
+                    "Fiestas de XV",
+                    "Cumples & 18 años",
+                    "Bautismos & Infantiles",
+                  ]}
+                />
+              </span>
+            </div>
 
             <MotionHeroBlock delay={0.16}>
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#6E4F57] sm:text-lg">
@@ -373,6 +390,17 @@ export default function HomePage() {
           </MotionHeroBlock>
         </div>
       </InteractiveHeroSection>
+
+      <EditorialMarquee
+        items={[
+          "Sobre 3D con música al abrir",
+          "Activación automática 24/7 con Mercado Pago",
+          "Pases nominales por familia",
+          "Playlist DJ en vivo",
+          "Galería QR & Modo Recuerdo Post-Evento",
+          "PDF con carteles QR incluidos",
+        ]}
+      />
 
       {/* ================= MINI PROBADOR ================= */}
       <MiniTester />

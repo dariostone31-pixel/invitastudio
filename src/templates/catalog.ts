@@ -1588,7 +1588,24 @@ export const INVITATION_SKINS: InvitationSkin[] = [
       ...BAUTISMO_SAMPLE,
       eyebrow: "Mi Primera Comunión",
       title: "Julieta",
+      monogram: "J",
       badgeText: "COMUNIÓN",
+      quote:
+        "Con el corazón lleno de alegría, te invitamos a celebrar la Primera Comunión de Julieta.",
+      schedule: [
+        { time: "11:00", title: "Ceremonia en Parroquia", detail: "Nos encontramos 15 min antes en el atrio" },
+        { time: "12:30", title: "Almuerzo Familiar", detail: "Mesa compartida y brindis en familia" },
+        { time: "16:00", title: "Mesa Dulce & Recuerdos", detail: "Tarde especial junto a padrinos y amigos" },
+      ],
+      gifts: {
+        title: "Con Amor",
+        intro:
+          "El mejor regalo es tenerte cerca en este día tan especial. Si deseás dejarle un mimo a Julieta:",
+        holder: "Agustina Silva",
+        bank: "Banco Macro",
+        alias: "JULIETA.COMUNION.1",
+        cbu: "2850590940095999888777",
+      },
       audioTitle: "Mi Primera Comunión",
       audioUrl: "/audio/comunion-dulce-luz.mp3",
     },

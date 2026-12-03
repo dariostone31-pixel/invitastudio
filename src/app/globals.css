@@ -141,113 +141,136 @@ body {
   100% { background-position: 200% 0; }
 }
 
-/* React Bits style ShinyText para badges editoriales */
+/* React Bits style ShinyText & Title Sweep para landing editorial */
 @keyframes shinyTextSweep {
-  0% { background-position: 160% 0; }
-  100% { background-position: -160% 0; }
+  0% { background-position: 120% 50%; }
+  100% { background-position: -120% 50%; }
 }
 
 @keyframes cardLightSheen {
-  0%, 55% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
-  65% { opacity: 0.55; }
-  92% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
-  100% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
+  0%, 40% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  55% { opacity: 0.72; }
+  85% { transform: translateX(360%) skewX(-18deg); opacity: 0; }
+  100% { transform: translateX(360%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes orbitSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
 }
 
 .shiny-text-bits {
   display: inline-block;
-  background-size: 240% 100%;
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shinyTextSweep 3.2s ease-in-out infinite;
+  animation: shinyTextSweep 2.8s linear infinite;
 }
 
 .shiny-text-bits-bordo {
   background-image: linear-gradient(
     112deg,
-    #6B1E30 28%,
-    #C89B54 44%,
-    #FFF3D6 50%,
-    #C89B54 56%,
-    #6B1E30 72%
+    #6B1E30 30%,
+    #D6A85A 46%,
+    #FFF4DA 50%,
+    #D6A85A 54%,
+    #6B1E30 70%
   );
 }
 
 .shiny-text-bits-dark {
   background-image: linear-gradient(
     112deg,
-    #2A121B 28%,
+    #2A121B 30%,
     #B78A4E 46%,
     #FFFDF9 50%,
     #B78A4E 54%,
-    #2A121B 72%
+    #2A121B 70%
   );
 }
 
 .hero-title-shine {
   display: inline-block;
-  background-size: 250% 100%;
+  background-size: 220% 100%;
   background-image: linear-gradient(
     110deg,
     #6B1E30 30%,
     #C89B54 46%,
-    #F3D59B 50%,
+    #FCE9B8 50%,
     #C89B54 54%,
     #6B1E30 70%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shinyTextSweep 4.4s ease-in-out infinite;
+  animation: shinyTextSweep 3.2s linear infinite;
 }
 
 .brand-shine-ink {
-  background-size: 260% 100%;
+  display: inline-block;
+  background-size: 220% 100%;
   background-image: linear-gradient(
     110deg,
-    #2A121B 34%,
-    #C89B54 48%,
-    #F7E3B5 50%,
-    #C89B54 52%,
-    #2A121B 66%
+    #2A121B 32%,
+    #C89B54 47%,
+    #FCE9B8 50%,
+    #C89B54 53%,
+    #2A121B 68%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shinyTextSweep 5.5s ease-in-out infinite;
+  animation: shinyTextSweep 3.6s linear infinite;
 }
 
 .brand-shine-gold {
-  background-size: 260% 100%;
+  display: inline-block;
+  background-size: 220% 100%;
   background-image: linear-gradient(
     110deg,
-    #B3833A 34%,
-    #E6C37A 47%,
+    #B3833A 32%,
+    #F3D58C 47%,
     #FFFDF8 50%,
-    #E6C37A 53%,
-    #B3833A 66%
+    #F3D58C 53%,
+    #B3833A 68%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shinyTextSweep 5.5s ease-in-out infinite 0.15s;
+  animation: shinyTextSweep 3.6s linear infinite 0.12s;
 }
 
 .brand-shine-bordo {
-  background-size: 260% 100%;
+  display: inline-block;
+  background-size: 220% 100%;
   background-image: linear-gradient(
     110deg,
-    #6B1E30 34%,
-    #C89B54 47%,
-    #FFF3D6 50%,
-    #C89B54 53%,
-    #6B1E30 66%
+    #6B1E30 32%,
+    #D4A458 47%,
+    #FFF4DA 50%,
+    #D4A458 53%,
+    #6B1E30 68%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shinyTextSweep 5.5s ease-in-out infinite 0.25s;
+  animation: shinyTextSweep 3.6s linear infinite 0.24s;
 }
 
 .pro-card-sheen::before {
@@ -255,17 +278,43 @@ body {
   position: absolute;
   top: -15%;
   left: -35%;
-  width: 36%;
+  width: 38%;
   height: 130%;
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(232, 206, 154, 0.18) 50%,
+    rgba(244, 217, 160, 0.24) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
   z-index: 1;
-  animation: cardLightSheen 5.8s ease-in-out infinite;
+  animation: cardLightSheen 4.5s ease-in-out infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpinSlow 36s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 48s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+.animate-float-gentle-delay {
+  animation: floatGentle 5.4s ease-in-out infinite 1.2s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -275,6 +324,11 @@ body {
   .brand-shine-gold,
   .brand-shine-bordo,
   .pro-card-sheen::before,
+  .animate-marquee-slow,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-gentle,
+  .animate-float-gentle-delay,
   .btn-gold-shimmer {
     animation: none !important;
   }

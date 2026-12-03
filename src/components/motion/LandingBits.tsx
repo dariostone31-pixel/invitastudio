@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   animate,
   motion,
   useInView,
@@ -16,16 +17,18 @@ const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export interface BlurSegment {
   text: string;
   className?: string;
+  wordClassName?: string;
 }
 
 /**
- * Pieza 1 (React Bits style): BlurText palabra por palabra con enfoque editorial bien perceptible.
- * Respeta prefers-reduced-motion y conserva spans con subrayado o luz.
+ * Pieza 1 (React Bits style): BlurText palabra por palabra con enfoque editorial nítido.
+ * Nota importante: `wordClassName` aplica la clase de brillo directamente sobre cada palabra
+ * para evitar romper -webkit-background-clip: text dentro de padres con transform.
  */
 export function BlurText({
   segments,
-  delay = 0.1,
-  step = 0.085,
+  delay = 0.08,
+  step = 0.09,
   className = "",
 }: {
   segments: BlurSegment[];
@@ -39,7 +42,7 @@ export function BlurText({
     return (
       <span className={className}>
         {segments.map((seg, idx) => (
-          <span key={idx} className={seg.className}>
+          <span key={idx} className={`${seg.className || ""} ${seg.wordClassName || ""}`}>
             {seg.text}
           </span>
         ))}
@@ -63,11 +66,11 @@ export function BlurText({
               return (
                 <motion.span
                   key={tIdx}
-                  className="inline-block will-change-transform"
-                  initial={{ opacity: 0, y: 20, filter: "blur(12px)", scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
+                  className={`inline-block ${seg.wordClassName || ""}`}
+                  initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{
-                    duration: 0.82,
+                    duration: 0.78,
                     delay: delay + currentIdx * step,
                     ease: EDITORIAL_EASE,
                   }}
@@ -84,7 +87,52 @@ export function BlurText({
 }
 
 /**
- * Pieza 2 (React Bits style): ShinyText visible para badges editoriales.
+ * Pieza 2 (React Bits style): RotatingText para palabras clave del evento en vivo.
+ */
+export function RotatingText({
+  words,
+  intervalMs = 2400,
+  className = "",
+}: {
+  words: string[];
+  intervalMs?: number;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (reduced || words.length <= 1) return;
+    const id = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % words.length);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [words.length, intervalMs, reduced]);
+
+  if (reduced) {
+    return <span className={className}>{words[0]}</span>;
+  }
+
+  return (
+    <span className={`relative inline-flex overflow-hidden align-bottom ${className}`}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={words[index]}
+          initial={{ y: "85%", opacity: 0, filter: "blur(4px)" }}
+          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+          exit={{ y: "-85%", opacity: 0, filter: "blur(4px)" }}
+          transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
+          className="inline-block whitespace-nowrap"
+        >
+          {words[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+/**
+ * Pieza 3 (React Bits style): ShinyText visible para badges editoriales.
  */
 export function ShinyText({
   children,
@@ -115,7 +163,7 @@ export function ShinyText({
 }
 
 /**
- * Pieza 3 (React Bits style): CountUp con arranque perceptible tras el Hero.
+ * Pieza 4 (React Bits style): CountUp perceptible.
  */
 export function CountUp({
   to,
@@ -123,7 +171,7 @@ export function CountUp({
   prefix = "",
   suffix = "",
   duration = 1.4,
-  delay = 0.35,
+  delay = 0.25,
   className = "",
 }: {
   to: number;
@@ -136,7 +184,7 @@ export function CountUp({
 }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isInView = useInView(ref, { once: true, amount: 0.35 });
   const [value, setValue] = useState<number>(reduced ? to : from);
   const hasAnimated = useRef(false);
 
@@ -169,11 +217,11 @@ export function CountUp({
 }
 
 /**
- * Pieza 4 (React Bits style): SpotlightCard visible para PC (puntero) y móvil (toque/foco).
+ * Pieza 5 (React Bits style): SpotlightCard visible para PC (puntero) y móvil (toque).
  */
 export function SpotlightCard({
   children,
-  spotlightColor = "rgba(200, 155, 84, 0.28)",
+  spotlightColor = "rgba(200, 155, 84, 0.32)",
   className = "",
 }: {
   children: React.ReactNode;
@@ -190,7 +238,7 @@ export function SpotlightCard({
   const smoothY = useSpring(mouseY, { stiffness: 220, damping: 28 });
   const smoothOpacity = useSpring(opacity, { stiffness: 200, damping: 26 });
 
-  const background = useMotionTemplate`radial-gradient(360px circle at ${smoothX}px ${smoothY}px, ${spotlightColor}, transparent 70%)`;
+  const background = useMotionTemplate`radial-gradient(380px circle at ${smoothX}px ${smoothY}px, ${spotlightColor}, transparent 70%)`;
 
   const updatePointer = (clientX: number, clientY: number) => {
     if (reduced) return;
@@ -222,6 +270,30 @@ export function SpotlightCard({
       )}
       <div className="relative z-10 flex h-full w-full flex-col justify-between">
         {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Pieza 6 (React Bits style): Cinta editorial continua con los diferenciales reales de la app.
+ */
+export function EditorialMarquee({ items }: { items: string[] }) {
+  const loop = [...items, ...items];
+  return (
+    <div
+      aria-label="Diferenciales destacados"
+      className="relative overflow-hidden border-b border-[#C89B54]/20 bg-[#2A121B] py-2.5 text-[#FAF7F2]"
+    >
+      <div className="animate-marquee-slow items-center gap-7 px-4 text-[11px] font-semibold uppercase tracking-[0.2em]">
+        {loop.map((item, i) => (
+          <span key={i} className="inline-flex shrink-0 items-center gap-7 whitespace-nowrap">
+            <span>{item}</span>
+            <span aria-hidden="true" className="text-[#E6C37A]">
+              ✦
+            </span>
+          </span>
+        ))}
       </div>
     </div>
   );
